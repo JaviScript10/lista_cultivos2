@@ -1,0 +1,44 @@
+from django.urls import reverse_lazy
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView
+from django import forms
+from .models import Cultivo
+
+class CultivoListView(ListView):
+    model = Cultivo
+    template_name = "huerto/cultivo_lista.html"
+    context_object_name = "cultivos"
+
+class CultivoCreateView(CreateView):
+    model = Cultivo
+    fields = ["nombre", "fecha_siembra", "estado", "sector"]
+    template_name = "huerto/cultivo_form.html"
+    success_url = reverse_lazy("cultivos:lista")
+    
+    def get_form(self, form_class=None):
+        form = super().get_form(form_class)
+        # Agregar clases de Bootstrap
+        form.fields['nombre'].widget.attrs.update({'class': 'form-control'})
+        form.fields['fecha_siembra'].widget = forms.DateInput(attrs={'type': 'date', 'class': 'form-control'})
+        form.fields['estado'].widget.attrs.update({'class': 'form-select'})
+        form.fields['sector'].widget.attrs.update({'class': 'form-select'})
+        return form
+
+class CultivoUpdateView(UpdateView):
+    model = Cultivo
+    fields = ["nombre", "fecha_siembra", "estado", "sector"]
+    template_name = "huerto/cultivo_form.html"
+    success_url = reverse_lazy("cultivos:lista")
+    
+    def get_form(self, form_class=None):
+        form = super().get_form(form_class)
+        # Agregar clases de Bootstrap
+        form.fields['nombre'].widget.attrs.update({'class': 'form-control'})
+        form.fields['fecha_siembra'].widget = forms.DateInput(attrs={'type': 'date', 'class': 'form-control'})
+        form.fields['estado'].widget.attrs.update({'class': 'form-select'})
+        form.fields['sector'].widget.attrs.update({'class': 'form-select'})
+        return form
+
+class CultivoDeleteView(DeleteView):
+    model = Cultivo
+    template_name = "huerto/cultivo_confirmar_eliminar.html"
+    success_url = reverse_lazy("cultivos:lista")
